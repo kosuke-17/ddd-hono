@@ -1,0 +1,51 @@
+### Health Check
+GET http://localhost:3000/
+
+### Create User
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "name": "John Doe",
+  "email": "john.doe@example.com"
+}
+
+### Create Another User
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "id": "550e8400-e29b-41d4-a716-446655440001",
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com"
+}
+
+### Get User by ID
+GET http://localhost:3000/api/users/550e8400-e29b-41d4-a716-446655440000
+
+### Get All Users
+GET http://localhost:3000/api/users
+
+### Try to create user with duplicate email (should fail)
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "id": "550e8400-e29b-41d4-a716-446655440002",
+  "name": "John Duplicate",
+  "email": "john.doe@example.com"
+}
+
+### Try to create user with invalid email (should fail)
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "id": "550e8400-e29b-41d4-a716-446655440003",
+  "name": "Invalid Email User",
+  "email": "invalid-email"
+}
+
+### Try to get non-existent user (should return 404)
+GET http://localhost:3000/api/users/550e8400-e29b-41d4-a716-446655440999 
